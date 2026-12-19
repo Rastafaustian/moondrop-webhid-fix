@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Moondrop GM01 Pro WebHID compatibility fix",
+  "version": "0.1.0",
+  "description": "Translates report ID 0x4B to the unnumbered HID report used by the Moondrop GM01 Pro dongle.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://hub.moondroplab.com/*",
+        "https://hub.moondroplab.tech/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}
