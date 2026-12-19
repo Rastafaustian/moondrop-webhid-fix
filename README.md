@@ -48,14 +48,15 @@ Only pages on the Moondrop Hub domains are affected, and only devices with USB I
 
 ### Load unpacked from a Chromium browser
 
-1. Open `brave://extensions` (or `chrome://extensions`).
+1. Open the extensions page (`chrome://extensions`).
 2. Enable **Developer mode**.
 3. Click **Load unpacked** and select this directory.
 
 ### Load via Chromium launch flag
 
-Add this directory to a `--load-extension=` flag in the browser's flags file, alongside
-any existing extensions, for example in `~/.config/brave-origin-flags.conf`:
+Add this directory to a `--load-extension=` flag in the browser's flags file or launcher
+configuration, alongside any existing extensions. For example, in a Chromium flags file
+such as `~/.config/chromium-flags.conf` (the exact location depends on your browser):
 
 ```text
 --load-extension=/path/to/existing/extensions,/path/to/moondrop-webhid-fix
@@ -82,8 +83,8 @@ Restart the browser completely after changing flags, then open
 
 ## Uninstall
 
-- Remove the extension in `brave://extensions`, or remove this directory from the
-  `--load-extension=` flag and restart the browser.
+- Remove the extension from the browser's extensions page, or remove this directory from
+  the `--load-extension=` flag and restart the browser.
 - Optionally remove `/etc/udev/rules.d/70-moondrop.rules` and reload/trigger udev:
   ```bash
   sudo rm /etc/udev/rules.d/70-moondrop.rules
@@ -93,4 +94,4 @@ Restart the browser completely after changing flags, then open
 
 ## Authorship
 
-Created by Rastafaustian and his agent (DeepSeek V4.1 Flash 1214; deepseek/deepseek-flash).
+Created with an AI coding agent (DeepSeek V4.1 Flash 1214; deepseek/deepseek-flash).
