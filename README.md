@@ -6,7 +6,7 @@ variants that expose their HID control interface as unnumbered reports.
 
 The code uses only standard WebHID APIs and has no OS-specific logic, so it is intended to
 work in Chromium-based browsers on Linux, macOS, and Windows. It was developed and tested on
-Linux with Brave and a GM01 Pro dongle whose headset firmware reports `1.5.3`. Windows,
+Linux with Brave and a GM01 Pro dongle exposing the unnumbered control interface. Windows,
 macOS, and other Chromium browsers are untested.
 
 ## What it fixes
@@ -43,8 +43,6 @@ This is not a Brave-specific bug, and it is not Linux-specific:
 - Chromium-based browsers share the WebHID implementation. A macOS user reported the same
   authorization-stage failure in **both Chrome and Edge** with the GM01 Pro dongle working
   for audio: [r/MoondropLab — "New Moondrop GM01 Pro Headphones. Can't use the web app"](https://www.reddit.com/r/MoondropLab/comments/1ylzy6h/new_moondrop_gm01_pro_headphones_cant_use_the_web/).
-  That user updated the headset firmware from `1.4.9` to `1.5.8` via the phone app, but the
-  web app still did not work.
 - A [Pragmatic Audio review](https://www.pragmaticaudio.com/reviews/2026/09/moondrop-gm01-pro)
   also reported that the browser could reach the GM01 Pro on the Gaming PEQ site but the
   connection did not complete reliably.
@@ -63,19 +61,14 @@ This is not a Brave-specific bug, and it is not Linux-specific:
 - On Linux there is a separate permission requirement (below): `/dev/hidraw*` is root-only
   by default, and this applies to every browser, not just Brave.
 
-## Firmware notes
+## Dongle firmware notes
 
-- **Headset firmware** is reported by the `0x0C` query. The tested unit reported `1.5.3`.
-  Moondrop's public OTA list includes `1.4.9`, `1.5.0`, `1.5.1`, `1.5.3`, and `1.5.8`.
-  Headset updates are done through the Moondrop Link phone app over **Bluetooth**, not the
-  dongle; Moondrop's `1.5.1` release note explicitly says to connect via Bluetooth in the
-  app. Updating the headset does not appear to fix this WebHID issue.
-- **Dongle firmware** is not officially user-updatable for the GM01 Pro at the time of
-  writing. Moondrop's product metadata reports `isDongleUpgradable: false` and
-  `dongleUpgradeTypes: []`, the dongle OTA list is empty, the web hub exposes no upgrade
-  view for this product, and the tested dongle does not respond to the `0x0D` dongle
-  firmware version query. There is no official public dongle firmware image or PC updater.
-  Do not flash firmware intended for another product.
+Headset firmware is unrelated to this HID interface issue. The dongle firmware itself is not
+officially user-updatable for the GM01 Pro at the time of writing: Moondrop's product
+metadata reports `isDongleUpgradable: false` and `dongleUpgradeTypes: []`, the dongle OTA
+list is empty, the web hub exposes no upgrade view for this product, and the tested dongle
+does not respond to the `0x0D` dongle firmware version query. There is no official public
+dongle firmware image or PC updater. Do not flash firmware intended for another product.
 
 ## Requirements
 
